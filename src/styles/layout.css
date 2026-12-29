@@ -1,0 +1,927 @@
+/* Shared Application Layout & Component Styles
+   Uses semantic host CSS tokens ONLY — no local color overrides. */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--background);
+  color: var(--foreground);
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+.fl-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Header & Navigation */
+.fl-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--card);
+  border-bottom: 1px solid var(--card-border);
+}
+
+.fl-header-inner {
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: 12px 16px 0 16px;
+}
+
+.fl-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 10px;
+}
+
+.fl-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.fl-brand-mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: -0.02em;
+  flex-shrink: 0;
+}
+
+.fl-brand-title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--foreground);
+  line-height: 1.15;
+}
+
+.fl-brand-sub {
+  font-size: 12px;
+  color: var(--muted-foreground);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fl-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.fl-year-switcher {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--background);
+  overflow: hidden;
+}
+
+.fl-year-btn {
+  border: none;
+  background: transparent;
+  color: var(--foreground);
+  padding: 6px 10px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.fl-year-btn:hover {
+  background: var(--secondary);
+}
+
+.fl-year-label {
+  padding: 6px 10px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--foreground);
+  border-left: 1px solid var(--card-border);
+  border-right: 1px solid var(--card-border);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Tabs */
+.fl-tabs {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.fl-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.fl-tab {
+  position: relative;
+  border: none;
+  background: transparent;
+  color: var(--muted-foreground);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 10px 14px;
+  cursor: pointer;
+  white-space: nowrap;
+  border-bottom: 2px solid transparent;
+  transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+  border-radius: 6px 6px 0 0;
+}
+
+.fl-tab:hover {
+  color: var(--foreground);
+  background: var(--secondary);
+}
+
+.fl-tab.active {
+  color: var(--primary);
+  border-bottom-color: var(--primary);
+}
+
+.fl-tab-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  margin-left: 6px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  background: color-mix(in srgb, var(--warning) 18%, transparent);
+  color: var(--warning);
+}
+
+/* Main container */
+.fl-main {
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: 18px 16px 40px 16px;
+}
+
+.fl-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.fl-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.fl-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.fl-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.fl-grid-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr);
+  gap: 16px;
+}
+
+/* Surface Cards */
+.fl-card {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 10px;
+  padding: 16px;
+  min-width: 0;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.fl-card-tight {
+  padding: 14px;
+}
+
+.fl-card-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.fl-card-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--foreground);
+  letter-spacing: -0.01em;
+}
+
+.fl-card-sub {
+  font-size: 12px;
+  color: var(--muted-foreground);
+  margin: 2px 0 0 0;
+}
+
+/* KPI Tiles */
+.fl-kpi {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 10px;
+  padding: 14px 16px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  transition: border-color 0.15s ease;
+}
+
+.fl-kpi-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted-foreground);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.fl-kpi-value {
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--foreground);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.15;
+}
+
+.fl-kpi-meta {
+  font-size: 12px;
+  color: var(--muted-foreground);
+  margin-top: 2px;
+}
+
+.fl-kpi-row {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+/* Buttons */
+.fl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 7px 12px;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--foreground);
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
+  white-space: nowrap;
+}
+
+.fl-btn:hover {
+  background: var(--secondary);
+}
+
+.fl-btn:active {
+  transform: translateY(1px);
+}
+
+.fl-btn-primary {
+  background: var(--primary);
+  color: var(--primary-foreground);
+  border-color: var(--primary);
+}
+
+.fl-btn-primary:hover {
+  opacity: 0.92;
+  background: var(--primary);
+}
+
+.fl-btn-danger {
+  color: var(--error);
+  border-color: color-mix(in srgb, var(--error) 45%, var(--border));
+}
+
+.fl-btn-danger:hover {
+  background: color-mix(in srgb, var(--error) 10%, transparent);
+}
+
+.fl-btn-sm {
+  font-size: 12px;
+  padding: 5px 10px;
+}
+
+/* Badges & Pills */
+.fl-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.fl-pill-neutral {
+  background: var(--secondary);
+  color: var(--secondary-foreground);
+}
+
+.fl-pill-success {
+  background: color-mix(in srgb, var(--success) 14%, transparent);
+  color: var(--success);
+}
+
+.fl-pill-warning {
+  background: color-mix(in srgb, var(--warning) 16%, transparent);
+  color: var(--warning);
+}
+
+.fl-pill-error {
+  background: color-mix(in srgb, var(--error) 15%, transparent);
+  color: var(--error);
+}
+
+.fl-pill-info {
+  background: color-mix(in srgb, var(--primary) 14%, transparent);
+  color: var(--primary);
+}
+
+/* Alerts Strip */
+.fl-alert {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  border: 1px solid var(--card-border);
+  background: var(--card);
+}
+
+.fl-alert-warning {
+  background: color-mix(in srgb, var(--warning) 10%, var(--card));
+  border-color: color-mix(in srgb, var(--warning) 35%, var(--card-border));
+}
+
+.fl-alert-error {
+  background: color-mix(in srgb, var(--error) 10%, var(--card));
+  border-color: color-mix(in srgb, var(--error) 35%, var(--card-border));
+}
+
+.fl-alert-success {
+  background: color-mix(in srgb, var(--success) 10%, var(--card));
+  border-color: color-mix(in srgb, var(--success) 35%, var(--card-border));
+}
+
+.fl-alert-info {
+  background: color-mix(in srgb, var(--primary) 9%, var(--card));
+  border-color: color-mix(in srgb, var(--primary) 30%, var(--card-border));
+}
+
+/* Forms */
+.fl-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.fl-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted-foreground);
+}
+
+.fl-input,
+.fl-select,
+.fl-textarea {
+  width: 100%;
+  font-size: 13px;
+  padding: 7px 10px;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: var(--background);
+  color: var(--foreground);
+  font-family: inherit;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.fl-input:focus,
+.fl-select:focus,
+.fl-textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary) 20%, transparent);
+}
+
+.fl-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--foreground);
+  cursor: pointer;
+  user-select: none;
+}
+
+.fl-check input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+
+.fl-form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 12px;
+}
+
+.fl-hint {
+  font-size: 12px;
+  color: var(--muted-foreground);
+}
+
+/* Progress Bars */
+.fl-progress-track {
+  width: 100%;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--secondary);
+  overflow: hidden;
+}
+
+.fl-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--primary);
+  transition: width 0.25s ease;
+}
+
+/* Tables */
+.fl-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+}
+
+.fl-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.fl-table th {
+  text-align: left;
+  font-weight: 600;
+  color: var(--muted-foreground);
+  background: var(--sidebar);
+  padding: 8px 8px;
+  border-bottom: 1px solid var(--card-border);
+  white-space: nowrap;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+.fl-table td {
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--card-border);
+  vertical-align: middle;
+  color: var(--foreground);
+}
+
+.fl-table tr:last-child td {
+  border-bottom: none;
+}
+
+.fl-table th.num,
+.fl-table td.num {
+  text-align: right;
+}
+
+.fl-table tr.fl-row-weekend td {
+  background: color-mix(in srgb, var(--secondary) 42%, transparent);
+}
+
+.fl-table tr.fl-row-holiday td {
+  background: color-mix(in srgb, var(--primary) 8%, transparent);
+}
+
+.fl-table tr.fl-row-pp-end td {
+  border-bottom: 2px solid var(--border);
+}
+
+.fl-table tr.fl-row-pp-header td {
+  background: var(--secondary);
+  color: var(--secondary-foreground);
+  font-weight: 700;
+  font-size: 12px;
+  padding: 7px 10px;
+}
+
+.fl-table tr.fl-row-today td:first-child {
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+.fl-cell-input {
+  width: 58px;
+  padding: 4px 5px;
+  font-size: 12px;
+  text-align: right;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--foreground);
+  font-variant-numeric: tabular-nums;
+  font-family: inherit;
+}
+
+.fl-cell-input:hover {
+  border-color: var(--border);
+  background: var(--background);
+}
+
+.fl-cell-input:focus {
+  outline: none;
+  border-color: var(--primary);
+  background: var(--card);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary) 20%, transparent);
+}
+
+.fl-cell-input.nonzero {
+  font-weight: 700;
+  background: color-mix(in srgb, var(--primary) 9%, transparent);
+  color: var(--primary);
+}
+
+/* Calendar Grid */
+.fl-cal-month-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.fl-cal-dow {
+  text-align: center;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted-foreground);
+  padding: 4px 0;
+}
+
+.fl-cal-day {
+  min-height: 92px;
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+  padding: 6px;
+  background: var(--card);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  transition: border-color 0.12s ease, background-color 0.12s ease;
+  text-align: left;
+  width: 100%;
+  font-family: inherit;
+}
+
+.fl-cal-day:hover {
+  border-color: var(--primary);
+}
+
+.fl-cal-day.outside {
+  opacity: 0.4;
+  background: var(--sidebar);
+}
+
+.fl-cal-day.weekend {
+  background: color-mix(in srgb, var(--secondary) 45%, var(--card));
+}
+
+.fl-cal-day.rdo {
+  background: color-mix(in srgb, var(--secondary) 70%, var(--card));
+}
+
+.fl-cal-day.holiday {
+  background: color-mix(in srgb, var(--primary) 9%, var(--card));
+  border-color: color-mix(in srgb, var(--primary) 30%, var(--card-border));
+}
+
+.fl-cal-day.today {
+  border: 2px solid var(--accent);
+}
+
+.fl-cal-day-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  width: 100%;
+}
+
+.fl-cal-num {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--foreground);
+  font-variant-numeric: tabular-nums;
+}
+
+.fl-cal-pp-tag {
+  font-size: 12px;
+  color: var(--muted-foreground);
+  font-weight: 600;
+}
+
+.fl-chip {
+  font-size: 12px;
+  line-height: 1.25;
+  padding: 2px 5px;
+  border-radius: 4px;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fl-chip-al { background: color-mix(in srgb, var(--chart-1) 16%, transparent); color: var(--chart-1); }
+.fl-chip-sl { background: color-mix(in srgb, var(--chart-4) 18%, transparent); color: var(--chart-4); }
+.fl-chip-prem { background: color-mix(in srgb, var(--chart-2) 18%, transparent); color: var(--chart-2); }
+.fl-chip-mil { background: color-mix(in srgb, var(--chart-3) 22%, transparent); color: var(--warning); }
+.fl-chip-lwop { background: color-mix(in srgb, var(--error) 18%, transparent); color: var(--error); }
+.fl-chip-hol { background: color-mix(in srgb, var(--primary) 14%, transparent); color: var(--primary); }
+
+/* Year Mini-Calendar */
+.fl-year-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 12px;
+}
+
+.fl-mini-month {
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+  padding: 10px;
+  background: var(--card);
+}
+
+.fl-mini-title {
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 6px;
+  display: flex;
+  justify-content: space-between;
+  color: var(--foreground);
+}
+
+.fl-mini-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 2px;
+}
+
+.fl-mini-cell {
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 4px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  border: none;
+  background: transparent;
+  color: var(--foreground);
+  cursor: pointer;
+  padding: 0;
+}
+
+.fl-mini-cell:hover {
+  outline: 1px solid var(--primary);
+}
+
+.fl-mini-cell.wknd { color: var(--muted-foreground); }
+.fl-mini-cell.rdo { background: var(--secondary); color: var(--muted-foreground); }
+.fl-mini-cell.hol { background: color-mix(in srgb, var(--primary) 20%, transparent); color: var(--primary); font-weight: 700; }
+.fl-mini-cell.al { background: var(--chart-1); color: var(--primary-foreground); font-weight: 700; }
+.fl-mini-cell.mil { background: var(--warning); color: var(--primary-foreground); font-weight: 700; }
+.fl-mini-cell.sl { background: var(--chart-4); color: var(--primary-foreground); font-weight: 700; }
+.fl-mini-cell.prem { background: var(--chart-2); color: var(--primary-foreground); font-weight: 700; }
+.fl-mini-cell.lwop { background: var(--error); color: var(--primary-foreground); font-weight: 700; }
+.fl-mini-cell.today { outline: 2px solid var(--accent); font-weight: 700; }
+
+/* Divider & Summary Rows */
+.fl-kv-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.fl-kv {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  font-size: 13px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--card-border);
+}
+
+.fl-kv:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.fl-kv-key {
+  color: var(--muted-foreground);
+}
+
+.fl-kv-val {
+  font-weight: 600;
+  color: var(--foreground);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.fl-kv-total {
+  font-weight: 700;
+  font-size: 14px;
+  padding-top: 4px;
+}
+
+/* Modal */
+.fl-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(15, 23, 42, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.fl-modal {
+  width: 100%;
+  max-width: 680px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+  display: flex;
+  flex-direction: column;
+}
+
+.fl-modal-head {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--card-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.fl-modal-body {
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.fl-modal-foot {
+  padding: 12px 18px;
+  border-top: 1px solid var(--card-border);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+/* Toast */
+.fl-toast-wrap {
+  position: fixed;
+  bottom: 18px;
+  right: 18px;
+  z-index: 120;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.fl-toast {
+  background: var(--foreground);
+  color: var(--background);
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+  pointer-events: auto;
+}
+
+.fl-section-heading {
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted-foreground);
+  margin: 4px 0 6px 0;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .fl-grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .fl-grid-main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .fl-grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .fl-grid-2,
+  .fl-grid-3,
+  .fl-grid-4 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .fl-cal-month-grid {
+    gap: 3px;
+  }
+  .fl-cal-day {
+    min-height: 62px;
+    padding: 4px;
+  }
+  .fl-cal-pp-tag {
+    display: none;
+  }
+  .fl-chip {
+    font-size: 12px;
+    padding: 1px 3px;
+  }
+  .fl-kpi-value {
+    font-size: 22px;
+  }
+  .fl-topbar {
+    align-items: flex-start;
+  }
+}
+
+@media print {
+  .fl-header, .fl-no-print, .fl-toast-wrap {
+    display: none !important;
+  }
+  .fl-main {
+    padding: 0;
+    max-width: none;
+  }
+  .fl-card, .fl-kpi {
+    box-shadow: none;
+    break-inside: avoid;
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "fedleave-planner",
+  "version": "1.0.0",
+  "description": "Perpetual offline-first leave, paycheck, TSP, and deployment planner for U.S. federal civilian and Guard/Reserve employees.",
+  "license": "MIT",
+  "repository": "https://github.com/XTayuun/fedleave-planner",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test tests/engine.test.mjs"
+  }
+}

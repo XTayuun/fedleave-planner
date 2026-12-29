@@ -1,0 +1,66 @@
+/* Standalone Offline Theme Tokens — included ONLY in dist/FedLeave_Planner.html */
+:root,
+[data-theme="light"] {
+  --background: #f4f6f9;
+  --content: #f4f6f9;
+  --card: #ffffff;
+  --sidebar: #f8fafc;
+  --card-border: #e2e8f0;
+  --border: #cbd5e1;
+  --foreground: #0f172a;
+  --muted-foreground: #475569;
+  --placeholder: #64748b;
+  --primary: #123c69;
+  --primary-foreground: #ffffff;
+  --secondary: #e8eef5;
+  --secondary-foreground: #0f2942;
+  --accent: #0f766e;
+  --link: #123c69;
+  --success: #047857;
+  --warning: #b45309;
+  --error: #b91c1c;
+  --chart-1: #123c69;
+  --chart-2: #0f766e;
+  --chart-3: #d97706;
+  --chart-4: #0284c7;
+  --chart-5: #dc2626;
+  --chart-6: #64748b;
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --background: #0d141f;
+  --content: #0d141f;
+  --card: #151f2e;
+  --sidebar: #111a27;
+  --card-border: #243247;
+  --border: #33455e;
+  --foreground: #e8eef5;
+  --muted-foreground: #9fb0c6;
+  --placeholder: #7a8fa8;
+  --primary: #4a90d9;
+  --primary-foreground: #08121f;
+  --secondary: #1e2d42;
+  --secondary-foreground: #dce6f2;
+  --accent: #2dd4bf;
+  --link: #68a8eb;
+  --success: #34d399;
+  --warning: #fbbf24;
+  --error: #f87171;
+  --chart-1: #5aa0e8;
+  --chart-2: #2dd4bf;
+  --chart-3: #fbbf24;
+  --chart-4: #38bdf8;
+  --chart-5: #f87171;
+  --chart-6: #94a3b8;
+  color-scheme: dark;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 14px;
+  background-color: var(--background);
+  color: var(--foreground);
+  margin: 0;
+  padding: 0;
+}
